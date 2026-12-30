@@ -10,11 +10,20 @@ No background in programming or logic is assumed.
 |---|---|---|
 | 1 | Python and propositional logic | `week_1/` |
 | 2 | SAT solvers and encoding puzzles | `week_2/`, `dpll.html` |
-| 3 | MaxSAT | released in week 3 |
+| 3 | The Tseitin transformation, sequential counters and MaxSAT | `week_3/` |
 | 4 | Building your own DPLL solver | released in week 4 |
 | 5 | Mini-project: a short report and a five-minute demo | released in week 5 |
 
 The plan may change slightly as we go. New material is added to this repository at the start of each week.
+
+## Midterm report
+
+**Deadline: 30 December.** The midterm report covers everything up to and including week 2:
+
+- week 1: `python.ipynb` and the Huth & Ryan reading in `week_1.txt`;
+- week 2: `theory.pdf`, `pysat.ipynb`, `puzzles1.ipynb` and `puzzles2.ipynb`.
+
+`puzzles2.ipynb` is part of the report, even though it was optional during week 2.
 
 ## Repository layout
 
@@ -27,11 +36,14 @@ Puzzle_Hackers/
 │   ├── how_to_use_the_notebook.txt
 │   ├── python.ipynb
 │   └── week_1.txt                  reading and exercises from Huth & Ryan
-└── week_2/
-    ├── theory.pdf
-    ├── pysat.ipynb
-    ├── puzzles1.ipynb
-    └── puzzles2.ipynb              optional this week
+├── week_2/
+│   ├── theory.pdf
+│   ├── pysat.ipynb
+│   ├── puzzles1.ipynb
+│   └── puzzles2.ipynb
+└── week_3/
+    ├── theory2.pdf
+    └── tseitin.ipynb
 ```
 
 ## Getting started
@@ -75,8 +87,23 @@ Work through the material in this order.
    - **Knights and Knaves**: turning any statement into clauses.
    - **The Eight Queens**: finding every solution, not just one.
    - **Sudoku**: solving the puzzle, and proving that its solution is unique.
+4. **`puzzles2.ipynb`**: two more puzzles, Minesweeper and Nonograms. It was optional during week 2, but it is part of the midterm report.
 
-**Optional: `puzzles2.ipynb`.** Two more puzzles, Minesweeper and Nonograms, for those who want to solve more. It is not required this week, but it may become part of next week's work, so anything you do now counts as a head start.
+## Week 3: The Tseitin transformation and sequential counters
+
+A SAT solver accepts only formulas in CNF, and converting a formula into an equivalent CNF formula can make it exponentially larger. This week shows how to avoid that by introducing new atoms. Work through the material in this order.
+
+1. **`theory2.pdf`**: theory notes that continue from `theory.pdf`. They cover:
+   - parse trees and subformulas;
+   - why converting to an equivalent CNF formula is too expensive;
+   - the Tseitin transformation: one new atom for every non-atomic subformula, its correctness, and its linear size;
+   - using it to decide satisfiability, validity and entailment for any formula;
+   - the sequential counter, a compact encoding of "at most $m$ of these atoms".
+
+   Exercises are in Section 5, and all of them are compulsory. Appendix A, with complete proofs, is optional.
+2. **`tseitin.ipynb`**: you implement the Tseitin transformation yourself, step by step, and use it to build a satisfiability checker for any formula. At the end you return to the Knights and Knaves puzzles of `puzzles1.ipynb` and solve them by writing the islanders' statements as formulas.
+
+The MaxSAT part of this week is taught in a separate session; its material will be added to `week_3/`.
 
 ## DPLL visualiser
 
@@ -106,7 +133,7 @@ Do not edit or replace the files that came from this repository. Put your work i
 2. Download it. On Colab: **File → Download → Download .ipynb**.
 3. On your computer, make a folder named `submissions`, and inside it a folder named after the week (`week_1`, `week_2`, ...). Put your completed notebooks in the week folder.
 4. On the main page of your fork, click **Add file → Upload files** and drag the whole `submissions` folder onto the page. It is added to the `submissions` folder already in your fork, if there is one.
-5. Write a short message such as `week 2 submission` and click **Commit changes**.
+5. Write a short message such as `week 3 submission` and click **Commit changes**.
 6. Open your notebook on GitHub and check that the outputs are visible.
 
 Your fork should end up looking like this:
@@ -115,9 +142,12 @@ Your fork should end up looking like this:
 submissions/
 ├── week_1/
 │   └── python.ipynb
-└── week_2/
-    ├── pysat.ipynb
-    └── puzzles1.ipynb
+├── week_2/
+│   ├── pysat.ipynb
+│   ├── puzzles1.ipynb
+│   └── puzzles2.ipynb
+└── week_3/
+    └── tseitin.ipynb
 ```
 
 To change a submission, upload the corrected notebook again in the same way; the new file replaces the old one.
@@ -128,4 +158,4 @@ If you already use Git, you can instead clone your fork, add your work under `su
 
 - M. Huth and M. Ryan, *Logic in Computer Science: Modelling and Reasoning about Systems*, 2nd ed., Cambridge University Press, 2004. Chapter 1.
 - PySAT documentation: <https://pysathq.github.io>
-- Further reading on SAT solving is listed in Section 10 of `theory.pdf`.
+- Further reading on SAT solving is listed at the end of `theory.pdf` and of `theory2.pdf`.
